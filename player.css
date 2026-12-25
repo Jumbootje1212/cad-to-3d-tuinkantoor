@@ -1,0 +1,110 @@
+@font-face {
+  font-family: DM;
+  src: url("dm.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 18px clamp(16px, 4vw, 68px);
+  color-scheme: dark;
+  color: #f8f7f3;
+  background: #090b0e;
+  font: 450 1rem/1.45 DM, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  width: min(100%, 1232px);
+  max-width: max(560px, calc((100svh - 184px) * 16 / 9));
+}
+header, .brand, header a, button:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+}
+.brand { font-size: 1.31rem; letter-spacing: -.06em; font-weight: 480 }
+.brand img { margin-right: .38em }
+.brand b { margin-right: .17em; font-weight: 790 }
+a { color: inherit; text-underline-offset: .3em }
+header a {
+  min-height: 44px;
+  gap: .6em;
+  color: #c3c6cc;
+  font-size: .9rem;
+  font-weight: 530;
+  text-decoration: none;
+}
+a:hover { color: #fff; text-decoration: underline }
+:focus-visible { outline: 3px solid #ff713d; outline-offset: 4px }
+.frame {
+  position: relative;
+  background: #0c1117;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px #ffffff20;
+}
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: inherit;
+  object-fit: contain;
+  background: #000;
+}
+button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+  color: #101216;
+}
+button svg {
+  background: #f8f7f3;
+  width: clamp(54px, 6vw, 78px);
+  height: auto;
+  padding: clamp(14px, 1.45vw, 19px);
+  border-radius: 50%;
+  box-shadow: 0 2px 32px #0006;
+}
+button:is(:hover, :focus-visible) svg { background: #ff713d }
+@media (prefers-reduced-motion: no-preference) {
+  button svg { transition: background-color .18s, transform .18s }
+  button:hover svg { transform: scale(1.05) }
+}
+h1 {
+  margin: clamp(16px, 2.4vh, 24px) 0 0;
+  font-size: clamp(1.18rem, 2.2vw, 1.86rem);
+  font-weight: 580;
+  line-height: 1.18;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+p {
+  margin: 5px 0 0;
+  color: #aeb3bd;
+  font-size: clamp(.88rem, 1.2vw, 1rem);
+  letter-spacing: -.01em;
+}
+p span { margin-inline: .34em }
+time { font-variant-numeric: tabular-nums }
+@media (max-height: 500px) and (orientation: landscape) {
+  body { padding-block: 0 }
+  main { width: min(100%, calc(100svh * 16 / 9)) }
+  header { margin: 0 }
+  #details { margin-bottom: 12px }
+}

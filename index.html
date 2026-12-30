@@ -9,7 +9,8 @@
   <meta name="description" content="In 18 seconden verandert een CAD-tekening in een ingericht tuinkantoor. Een vrijblijvend 3D-concept van Silas Studio.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="player.css?v=quiet1">
+  <link rel="stylesheet" href="film-controls.css">
 </head>
 <body>
   <main>
@@ -22,50 +23,17 @@
         </svg>
       </a>
     </header>
-    <div class="frame">
-      <video controls playsinline preload="none" width="1920" height="1080"
+    <div class="film-player">
+      <video muted data-seconds="18" controls playsinline preload="metadata" width="1920" height="1080"
              aria-labelledby="title" aria-describedby="details"
-             src="cad-to-3d-web.mp4" poster="cad-tuinkantoor.webp">
-        <a href="cad-to-3d-web.mp4">Open de film als MP4</a>
+             src="cad-to-3d-web.mp4?v=quiet1" poster="cad-tuinkantoor.webp">
+        <a href="cad-to-3d-web.mp4?v=quiet1">Open de film als MP4</a>
       </video>
-      <button type="button" aria-label="Film afspelen" hidden>
-        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-          <path fill="currentColor" d="M8 5a1 1 0 0 1 1.52-.85l15 9a1 1 0 0 1 0 1.7l-15 9A1 1 0 0 1 8 23Z"/>
-        </svg>
-      </button>
     </div>
     <h1 id="title">Van 2D CAD naar 3D tuinkantoor</h1>
     <p id="details">Vrijblijvend 3D-concept <span aria-hidden="true">·</span> <time datetime="PT18S">00:18</time></p>
-    <p id="fallback" role="status" hidden>Afspelen lukt niet. <a href="cad-to-3d-web.mp4">Open de MP4</a></p>
+    <p id="fallback" role="status" hidden>Afspelen lukt niet. <a href="cad-to-3d-web.mp4?v=quiet1">Open de MP4</a></p>
   </main>
-  <script>
-    const video = document.querySelector('video');
-    const play = document.querySelector('button');
-    const fallback = document.querySelector('#fallback');
-    function nativeControls() {
-      play.hidden = true;
-      video.controls = true;
-    }
-    function onError() {
-      nativeControls();
-      fallback.hidden = false;
-    }
-    video.addEventListener('error', onError);
-    video.addEventListener('play', nativeControls);
-    play.addEventListener('click', async () => {
-      nativeControls();
-      video.focus({ preventScroll: true });
-      try {
-        await video.play();
-      } catch (error) {
-        if (error.name !== 'AbortError') onError();
-      }
-    });
-    if (video.error) onError();
-    else if (video.paused && video.currentTime === 0) {
-      video.controls = false;
-      play.hidden = false;
-    }
-  </script>
+  <script src="film-controls.js"></script>
 </body>
 </html>

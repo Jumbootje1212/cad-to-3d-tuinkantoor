@@ -21,9 +21,9 @@ body {
 }
 main {
   width: min(100%, 1232px);
-  max-width: max(560px, calc((100svh - 184px) * 16 / 9));
+  max-width: max(560px, calc((100svh - 230px) * 16 / 9));
 }
-header, .brand, header a, button:not([hidden]) {
+header, .brand, header a {
   display: flex;
   align-items: center;
 }
@@ -45,47 +45,6 @@ header a {
 }
 a:hover { color: #fff; text-decoration: underline }
 :focus-visible { outline: 3px solid #ff713d; outline-offset: 4px }
-.frame {
-  position: relative;
-  background: #0c1117;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px #ffffff20;
-}
-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: inherit;
-  object-fit: contain;
-  background: #000;
-}
-button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  justify-content: center;
-  background: transparent;
-  cursor: pointer;
-  color: #101216;
-}
-button svg {
-  background: #f8f7f3;
-  width: clamp(54px, 6vw, 78px);
-  height: auto;
-  padding: clamp(14px, 1.45vw, 19px);
-  border-radius: 50%;
-  box-shadow: 0 2px 32px #0006;
-}
-button:is(:hover, :focus-visible) svg { background: #ff713d }
-@media (prefers-reduced-motion: no-preference) {
-  button svg { transition: background-color .18s, transform .18s }
-  button:hover svg { transform: scale(1.05) }
-}
 h1 {
   margin: clamp(16px, 2.4vh, 24px) 0 0;
   font-size: clamp(1.18rem, 2.2vw, 1.86rem);
